@@ -41,6 +41,17 @@ Aggregates over 540,000 transaction records into customer-level behavioral profi
 | **Tier 2** | **Loyal Repeat Shoppers** | High invoice frequency + consistent basket sizes | Early access to new arrivals & loyalty tier perks |
 | **Tier 3** | **Occasional Buyers** | Single or infrequent transactions | Win-back discount codes & seasonal reminders |
 
+### Results from the analysis
+
+| Cluster label | Name used in the analysis | Customers |
+| :---: | :--- | ---: |
+| 0 | Highest Spending | 12 |
+| 1 | Good Spending | 353 |
+| 2 | Normal Spending | 4,007 |
+| | **Total** | **4,372** |
+
+PCA explained variance: 79.65% (PC1) + 17.74% (PC2) = 97.39%. Cluster sizes and variance come from the printed outputs in the PDF report; the tier names in the table above are an interpretation of these three clusters.
+
 ```mermaid
 flowchart LR
     Logs["541,909 Transaction Logs"] --> Agg["Customer Aggregations<br/>(4,372 Buyer Profiles)"]
@@ -59,10 +70,22 @@ git clone https://github.com/Umair-Nawaz0/hierarchical-clustering-customer-segme
 cd hierarchical-clustering-customer-segmentation
 
 # Install dependencies
-pip install pandas numpy scikit-learn scipy matplotlib
+pip install -r requirements.txt
 ```
 
-The full dendrogram trees and clustering notebook report are available in [`hierarchical_clustering_customer_segmentation.pdf`](hierarchical_clustering_customer_segmentation.pdf).
+### Dataset
+
+The analysis uses the [Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) dataset from the UCI Machine Learning Repository (541,909 invoice lines from a UK online retailer, December 2010 to December 2011). The analysis reads a CSV export of it (`OnlineRetail.csv`, read with `encoding='latin1'`); the dataset is not included in this repository.
+
+### Files
+
+The repository contains the exported analysis, [`hierarchical_clustering_customer_segmentation.pdf`](hierarchical_clustering_customer_segmentation.pdf), with the full code, the dendrogram and the cluster plot. The source notebook itself is not included.
+
+### Known limitations
+
+- **Cancelled orders are kept.** Invoices whose `InvoiceNo` starts with `C` carry negative quantities and are not filtered out before aggregation, so they offset real purchases (for example, customer 12346 has 2 invoices but a total quantity and spend of 0). Dropping cancellations, or handling returns explicitly, would give cleaner profiles.
+- **Very unbalanced clusters.** 4,007 of 4,372 customers (92%) fall into one cluster and the top cluster has only 12 customers. Spend, quantity and invoice counts are heavily right-skewed; a log transform before scaling would stop a few extreme buyers from dominating the Euclidean distances.
+- The number of clusters (3) is read from the dendrogram; no silhouette score or other cluster-quality metric is reported.
 
 ---
 
