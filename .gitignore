@@ -8,5 +8,7 @@ __pycache__/
 venv/
 env/
 
-# Online Retail dataset (download it yourself; see README)
+# Raw dataset (download it yourself; see README) — never commit raw data
 OnlineRetail.csv
+data/*.csv
+data/*.xlsx

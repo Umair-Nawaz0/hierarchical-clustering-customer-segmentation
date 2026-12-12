@@ -1,6 +1,9 @@
-# Libraries imported in the analysis (see hierarchical_clustering_customer_segmentation.pdf)
+# Libraries imported by the analysis and scripts/download_data.py
 pandas>=1.5
+numpy>=1.23
 scikit-learn>=1.2  # AgglomerativeClustering(metric=...) needs 1.2+
 scipy>=1.7
 matplotlib>=3.5
-jupyter
+ucimlrepo  # scripts/download_data.py (UCI dataset 352)
+openpyxl  # Excel handling for the UCI download
+jupyter  # to run the notebook
